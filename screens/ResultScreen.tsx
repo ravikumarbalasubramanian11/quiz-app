@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ConfettiCannon from 'react-native-confetti-cannon';
 import { RootStackParamList } from '../types/navigation';
+import { Colors } from '../constants/colors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Result'>;
 
@@ -201,7 +202,7 @@ const styles = StyleSheet.create({
         color: "#000",
     },
     button: {
-        backgroundColor: '#007AFF',
+        backgroundColor: Colors.primary,
         paddingVertical: 15,
         paddingHorizontal: 40,
         borderRadius: 10,

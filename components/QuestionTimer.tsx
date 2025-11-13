@@ -1,9 +1,16 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
+import { Colors } from '../constants/colors';
 
-export default function QuestionTimer({ onTimeUpdate, resetKey, isRunning }) {
-  const [seconds, setSeconds] = useState(0);
-  const intervalRef = useRef(null);
+interface QuestionTimerProps {
+  onTimeUpdate: (time: number) => void;
+  resetKey: number | string;
+  isRunning: boolean;
+}
+
+export default function QuestionTimer({ onTimeUpdate, resetKey, isRunning }: QuestionTimerProps) {
+  const [seconds, setSeconds] = useState<number>(0);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // 🔄 Reset timer when question changes
   useEffect(() => {
@@ -45,6 +52,6 @@ const styles = StyleSheet.create({
   timerText: {
     fontSize: 18,
     fontWeight: '600',
-    color: '#007AFF',
+    color: Colors.primary,
   },
 });

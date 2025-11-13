@@ -1,12 +1,17 @@
 import React from 'react';
 import { View, StyleSheet } from 'react-native';
+import { Colors } from '../constants/colors';
 
-export default function QuestionProgress({ current, total }) {
+interface QuestionProgressProps {
+  current: number;
+  total: number;
+}
+
+export default function QuestionProgress({ current, total }: QuestionProgressProps) {
   const progress = (current / total) * 100;
 
   return (
     <View style={styles.container}>
-      {/* Visual Progress Bar */}
       <View style={styles.barBackground}>
         <View style={[styles.barFill, { width: `${progress}%` }]} />
       </View>
@@ -18,12 +23,6 @@ const styles = StyleSheet.create({
   container: {
     marginVertical: 10,
   },
-  progressText: {
-    fontSize: 18,
-    fontWeight: '600',
-    marginBottom: 6,
-    textAlign: 'center',
-  },
   barBackground: {
     height: 10,
     backgroundColor: '#ddd',
@@ -32,7 +31,7 @@ const styles = StyleSheet.create({
   },
   barFill: {
     height: 10,
-    backgroundColor: '#007AFF',
+    backgroundColor: Colors.primary,
     borderRadius: 6,
   },
 });

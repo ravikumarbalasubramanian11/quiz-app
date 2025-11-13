@@ -12,6 +12,7 @@ import QuestionProgress from '../components/QuestionProgress';
 import { RootStackParamList } from '../types/navigation';
 import QuestionTimer from '../components/QuestionTimer';
 import { shuffleArray } from "../utils/shuffle";
+import { Colors } from '../constants/colors';
 
 const correctSound = require('../assets/sounds/correct.mp3');
 const wrongSound = require('../assets/sounds/wrong.mp3');
@@ -164,9 +165,9 @@ export default function QuizScreen({ navigation }: Props) {
                     <View style={styles.topRight}>
                         <TouchableOpacity onPress={toggleSound}>
                             {isSoundOn ? (
-                                <Ionicons name="volume-high-outline" size={28} color="#007AFF" />
+                                <Ionicons name="volume-high-outline" size={28} color={Colors.primary} />
                             ) : (
-                                <Ionicons name="volume-mute-outline" size={28} color="#007AFF" />
+                                <Ionicons name="volume-mute-outline" size={28} color={Colors.primary} />
                             )}
                         </TouchableOpacity>
                     </View>
@@ -311,7 +312,7 @@ const styles = StyleSheet.create({
     },
     nextButton: {
         marginTop: 30,
-        backgroundColor: '#007AFF',
+        backgroundColor: Colors.primary,
         paddingVertical: 14,
         borderRadius: 10,
     },
