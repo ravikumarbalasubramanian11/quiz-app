@@ -11,12 +11,11 @@ import { useAudioPlayer } from 'expo-audio';
 const correctSound = require('../assets/sounds/correct.mp3');
 const wrongSound = require('../assets/sounds/wrong.mp3');
 
-const CORRECT_BG = "#D5F5E3";   // soft mint green
+const CORRECT_BG = "#D5F5E3";
 const CORRECT_BORDER = "#2ECC71";
 const CORRECT_TEXT = "#1D8348";
 const DEFAULT_BG = "#FFFFFF";
-const DEFAULT_BORDER = "#D6D6D6";
-const WRONG_BG = "#FADBD8";   // soft peach/pink
+const WRONG_BG = "#FADBD8";
 const WRONG_BORDER = "#E74C3C";
 const WRONG_TEXT = "#922B21";
 
@@ -26,9 +25,8 @@ export default function QuizScreen({ navigation }) {
     const [selectedOption, setSelectedOption] = useState(null);
     const [score, setScore] = useState(0);
     const [showAnswer, setShowAnswer] = useState(false);
-    const [sound, setSound] = useState(null);
-    const [questionTimes, setQuestionTimes] = useState([]); // ⏱ store time per question
-    const [currentTime, setCurrentTime] = useState(0); // time spent on current question
+    const [questionTimes, setQuestionTimes] = useState([]);
+    const [currentTime, setCurrentTime] = useState(0);
 
     const correctPlayer = useAudioPlayer(correctSound);
     const wrongPlayer = useAudioPlayer(wrongSound);
@@ -43,12 +41,7 @@ export default function QuizScreen({ navigation }) {
         }
     };
 
-    // 🧹 Unload sound on unmount
-    useEffect(() => {
-        return sound ? () => sound.unloadAsync() : undefined;
-    }, [sound]);
-
-    // 🔙 Handle Android back button
+    // Handle Android back button
     useEffect(() => {
         const backAction = () => {
             handleExit();
@@ -61,7 +54,7 @@ export default function QuizScreen({ navigation }) {
         return () => backHandler.remove();
     }, []);
 
-    // 🚪 Exit confirmation
+    // Exit confirmation
     const handleExit = () => {
         Alert.alert(
             'Exit Quiz',
@@ -84,7 +77,7 @@ export default function QuizScreen({ navigation }) {
         );
     };
 
-    // 🧩 Handle option select
+    // Handle option select
     const handleOptionPress = (option) => {
         setSelectedOption(option);
         setShowAnswer(true);
@@ -93,10 +86,10 @@ export default function QuizScreen({ navigation }) {
 
         if (isCorrect) {
             setScore(score + 1);
-            setShowConfetti(true);   // 🎉 Trigger confetti
+            setShowConfetti(true);   // Trigger confetti
             playSound('correct');
         } else {
-            setShowConfetti(false);  // ❌ Do NOT trigger for wrong answers
+            setShowConfetti(false);  // Do NOT trigger for wrong answers
             playSound('wrong');
         }
 
@@ -106,14 +99,14 @@ export default function QuizScreen({ navigation }) {
         setQuestionTimes(updatedTimes);
     };
 
-    // ⏭ Next question
+    // Next question
     const handleNext = () => {
         if (currentQuestion + 1 < questions.length) {
             setCurrentQuestion(currentQuestion + 1);
             setSelectedOption(null);
             setShowAnswer(false);
             setCurrentTime(0);
-            setShowConfetti(false); // reset 🎉
+            setShowConfetti(false);
         } else {
             navigation.navigate('Result', {
                 score,
@@ -128,7 +121,7 @@ export default function QuizScreen({ navigation }) {
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <View style={styles.container}>
-                {/* 🔝 Top Section */}
+                {/* Top Section */}
                 <View style={styles.topContainer}>
                     <TouchableOpacity style={styles.exitButton} onPress={handleExit}>
                         <Ionicons name="chevron-back-outline" size={24} color="black" />
@@ -176,21 +169,16 @@ export default function QuizScreen({ navigation }) {
 
                 </View>
 
-                {/* 🧠 Question */}
                 <View style={styles.questionContainer}>
                     <Text style={styles.question}>
                         {question.question}
                     </Text>
                 </View>
 
-                {/* 📝 Options */}
                 {question.options.map((option, index) => {
                     const isSelected = selectedOption === option;
                     const isCorrect = option === question.correctAnswer;
-
                     let bgColor = DEFAULT_BG;
-                    let borderColor = DEFAULT_BORDER;
-                    let textColor = "#333";
 
                     if (showAnswer) {
                         if (isCorrect) {
@@ -216,7 +204,7 @@ export default function QuizScreen({ navigation }) {
                     );
                 })}
 
-                {/* ⏭ Next Button */}
+                {/* Next Button */}
                 {showAnswer && (
                     <TouchableOpacity style={styles.nextButton} onPress={handleNext}>
                         <Text style={styles.nextText}>
@@ -228,7 +216,7 @@ export default function QuizScreen({ navigation }) {
             {showConfetti && (
                 <ConfettiCannon
                     count={80}
-                    origin={{ x: 160, y: 0 }}  // middle-top
+                    origin={{ x: 160, y: 0 }}
                     fadeOut
                     autoStart={true}
                 />
@@ -299,20 +287,17 @@ const styles = StyleSheet.create({
     headerContainer: {
         marginBottom: 20,
     },
-
     topRow: {
         flexDirection: "row",
         justifyContent: "space-between",
         alignItems: "center",
         marginBottom: 12,
     },
-
     label: {
         fontSize: 16,
         color: "#444",
         marginBottom: 2,
     },
-
     countText: {
         fontSize: 20,
         fontWeight: "700",

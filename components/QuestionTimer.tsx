@@ -1,4 +1,3 @@
-// components/QuestionTimer.js
 import React, { useEffect, useState, useRef } from 'react';
 import { Text, View, StyleSheet } from 'react-native';
 
@@ -11,13 +10,13 @@ export default function QuestionTimer({ onTimeUpdate, resetKey, isRunning }) {
     setSeconds(0);
   }, [resetKey]);
 
-  // ⏱ Timer logic with safe updates
+  // Timer logic with safe updates
   useEffect(() => {
     if (isRunning) {
       intervalRef.current = setInterval(() => {
         setSeconds((prev) => {
           const newTime = prev + 1;
-          // ✅ SAFE: update parent only if not rendering
+          // SAFE: update parent only if not rendering
           if (typeof onTimeUpdate === 'function') {
             requestAnimationFrame(() => onTimeUpdate(newTime));
           }

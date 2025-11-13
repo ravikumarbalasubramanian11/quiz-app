@@ -5,11 +5,11 @@ import ConfettiCannon from 'react-native-confetti-cannon';
 export default function ResultScreen({ route, navigation }) {
     const { score, total, questionTimes = [] } = route.params;
 
-    // 🧮 Calculate time values
+    // Calculate avg time
     const totalTime = questionTimes.reduce((a, b) => a + b, 0);
     const avgTime = (totalTime / questionTimes.length || 0).toFixed(1);
 
-    // 🔙 Handle Android back button
+    // Handle Android back button
     React.useEffect(() => {
         const backAction = () => {
             navigation.navigate('Home');
@@ -26,7 +26,7 @@ export default function ResultScreen({ route, navigation }) {
         <View style={styles.container}>
             <Text style={styles.title}>🎉 Quiz Completed!</Text>
 
-            {/* 📊 Stats Card */}
+            {/* Card Component*/}
             <View style={styles.card}>
                 <Text style={styles.cardTitle}>Your Performance</Text>
 
@@ -46,7 +46,6 @@ export default function ResultScreen({ route, navigation }) {
                 </View>
             </View>
 
-            {/* Restart Button */}
             <TouchableOpacity
                 style={styles.button}
                 onPress={() => navigation.navigate('Home')}
@@ -54,7 +53,7 @@ export default function ResultScreen({ route, navigation }) {
                 <Text style={styles.buttonText}>Restart Quiz Now</Text>
             </TouchableOpacity>
 
-            {/* 🎉 Confetti */}
+            {/* Confetti-Cannon */}
             <ConfettiCannon count={250} origin={{ x: -10, y: 0 }} fadeOut />
         </View>
     );
@@ -74,8 +73,6 @@ const styles = StyleSheet.create({
         marginBottom: 20,
         textAlign: "center",
     },
-
-    // 📊 Stats Card
     card: {
         width: '90%',
         backgroundColor: '#fff',
