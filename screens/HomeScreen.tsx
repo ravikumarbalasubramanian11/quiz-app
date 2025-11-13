@@ -1,7 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, BackHandler, ToastAndroid } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { RootStackParamList } from '../types/navigation';
 
-export default function HomeScreen({ navigation }) {
+type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
+
+export default function HomeScreen({ navigation }: Props) {
     const backPressCount = useRef(0);
 
     useEffect(() => {
@@ -28,22 +33,24 @@ export default function HomeScreen({ navigation }) {
     }, []);
 
     return (
-        <View style={styles.container}>
-            
-            <Text style={styles.welcomeText}>👋 Welcome!</Text>
+        <SafeAreaView style={{ flex: 1 }}>
+            <View style={styles.container}>
 
-            <Text style={styles.subText}>
-                Ready to test your knowledge?
-            </Text>
+                <Text style={styles.welcomeText}>👋 Welcome!</Text>
 
-            <TouchableOpacity
-                style={styles.button}
-                onPress={() => navigation.navigate('Quiz')}
-            >
-                <Text style={styles.buttonText}>Start Quiz</Text>
-            </TouchableOpacity>
+                <Text style={styles.subText}>
+                    Ready to test your knowledge?
+                </Text>
 
-        </View>
+                <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => navigation.navigate('Quiz')}
+                >
+                    <Text style={styles.buttonText}>Start Quiz</Text>
+                </TouchableOpacity>
+
+            </View>
+        </SafeAreaView>
     );
 }
 
@@ -53,7 +60,7 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
-        backgroundColor: '#f3f3f3',
+        backgroundColor: '#f9f9f9',
     },
     welcomeText: {
         fontSize: 32,

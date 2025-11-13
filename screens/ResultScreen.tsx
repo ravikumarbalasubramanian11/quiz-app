@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, BackHandler } from 'react-native';
-import ConfettiCannon from 'react-native-confetti-cannon';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import ConfettiCannon from 'react-native-confetti-cannon';
+import { RootStackParamList } from '../types/navigation';
 
-export default function ResultScreen({ route, navigation }) {
+type Props = NativeStackScreenProps<RootStackParamList, 'Result'>;
+
+export default function ResultScreen({ route, navigation }: Props) {
     const { score, total, questionTimes = [] } = route.params;
 
     const [highScore, setHighScore] = useState(0);
@@ -61,61 +66,63 @@ export default function ResultScreen({ route, navigation }) {
     }, [navigation]);
 
     return (
-        <View style={styles.container}>
-            <Text style={styles.title}>🎉 Quiz Completed!</Text>
+        <SafeAreaView style={{ flex: 1 }}>
+            <View style={styles.container}>
+                <Text style={styles.title}>🎉 Quiz Completed!</Text>
 
-            {/* NEW RECORD BADGE */}
-            {isNewRecord && (
-                <View style={styles.achievementRow}>
-                    <Text style={styles.achievementIcon}>🏆</Text>
-                    <Text style={styles.achievementText}>New High Score!</Text>
+                {/* NEW RECORD BADGE */}
+                {isNewRecord && (
+                    <View style={styles.achievementRow}>
+                        <Text style={styles.achievementIcon}>🏆</Text>
+                        <Text style={styles.achievementText}>New High Score!</Text>
+                    </View>
+                )}
+
+                {isTie && !isNewRecord && (
+                    <View style={styles.achievementRow}>
+                        <Text style={styles.achievementIcon}>👏</Text>
+                        <Text style={styles.achievementText}>You matched your high score!</Text>
+                    </View>
+                )}
+
+                {/* SCORE CARD */}
+                <View style={styles.card}>
+                    <Text style={styles.cardTitle}>Your Performance</Text>
+
+                    <View style={styles.row}>
+                        <Text style={styles.label}>Score</Text>
+                        <Text style={styles.value}>{score} / {total}</Text>
+                    </View>
+
+                    <View style={styles.row}>
+                        <Text style={styles.label}>High Score</Text>
+                        <Text style={styles.value}>{highScore}</Text>
+                    </View>
+
+                    <View style={styles.row}>
+                        <Text style={styles.label}>Avg Time / Question</Text>
+                        <Text style={styles.value}>{avgTime}s</Text>
+                    </View>
+
+                    <View style={styles.row}>
+                        <Text style={styles.label}>Total Time</Text>
+                        <Text style={styles.value}>{totalTime}s</Text>
+                    </View>
                 </View>
-            )}
 
-            {isTie && !isNewRecord && (
-                <View style={styles.achievementRow}>
-                    <Text style={styles.achievementIcon}>👏</Text>
-                    <Text style={styles.achievementText}>You matched your high score!</Text>
-                </View>
-            )}
+                <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => navigation.navigate('Home')}
+                >
+                    <Text style={styles.buttonText}>Restart Quiz Now</Text>
+                </TouchableOpacity>
 
-            {/* SCORE CARD */}
-            <View style={styles.card}>
-                <Text style={styles.cardTitle}>Your Performance</Text>
-
-                <View style={styles.row}>
-                    <Text style={styles.label}>Score</Text>
-                    <Text style={styles.value}>{score} / {total}</Text>
-                </View>
-
-                <View style={styles.row}>
-                    <Text style={styles.label}>High Score</Text>
-                    <Text style={styles.value}>{highScore}</Text>
-                </View>
-
-                <View style={styles.row}>
-                    <Text style={styles.label}>Avg Time / Question</Text>
-                    <Text style={styles.value}>{avgTime}s</Text>
-                </View>
-
-                <View style={styles.row}>
-                    <Text style={styles.label}>Total Time</Text>
-                    <Text style={styles.value}>{totalTime}s</Text>
-                </View>
+                {/* Confetti only when new record */}
+                {(isNewRecord || isTie) && (
+                    <ConfettiCannon count={200} origin={{ x: -10, y: 0 }} fadeOut />
+                )}
             </View>
-
-            <TouchableOpacity
-                style={styles.button}
-                onPress={() => navigation.navigate('Home')}
-            >
-                <Text style={styles.buttonText}>Restart Quiz Now</Text>
-            </TouchableOpacity>
-
-            {/* Confetti only when new record */}
-            {isNewRecord && (
-                <ConfettiCannon count={200} origin={{ x: -10, y: 0 }} fadeOut />
-            )}
-        </View>
+        </SafeAreaView>
     );
 }
 

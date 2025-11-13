@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, BackHandler, } from 'react-native';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ConfettiCannon from 'react-native-confetti-cannon';
@@ -8,6 +9,7 @@ import { useAudioPlayer } from 'expo-audio';
 
 import { questions as originalQuestions } from '../data/questions';
 import QuestionProgress from '../components/QuestionProgress';
+import { RootStackParamList } from '../types/navigation';
 import QuestionTimer from '../components/QuestionTimer';
 import { shuffleArray } from "../utils/shuffle";
 
@@ -23,15 +25,17 @@ const WRONG_BG = "#FADBD8";
 const WRONG_BORDER = "#E74C3C";
 const WRONG_TEXT = "#922B21";
 
-export default function QuizScreen({ navigation }) {
+type Props = NativeStackScreenProps<RootStackParamList, "Quiz">
+
+export default function QuizScreen({ navigation }: Props) {
     const [showConfetti, setShowConfetti] = useState(false);
     const [currentQuestion, setCurrentQuestion] = useState(0);
-    const [selectedOption, setSelectedOption] = useState(null);
-    const [questionTimes, setQuestionTimes] = useState([]);
+    const [selectedOption, setSelectedOption] = useState<string>("");
+    const [questionTimes, setQuestionTimes] = useState<number[]>([]);
     const [showAnswer, setShowAnswer] = useState(false);
     const [currentTime, setCurrentTime] = useState(0);
     const [isSoundOn, setIsSoundOn] = useState(true);
-    const [questions, setQuestions] = useState([]);
+    const [questions, setQuestions] = useState<Array<any>>([]);
     const [score, setScore] = useState(0);
 
     const correctPlayer = useAudioPlayer(correctSound);
@@ -60,7 +64,7 @@ export default function QuizScreen({ navigation }) {
         await AsyncStorage.setItem("soundPreference", newPref.toString());
     };
 
-    const playSound = (type) => {
+    const playSound = (type: 'correct' | 'wrong') => {
         if (!isSoundOn) return;
 
         if (type === 'correct') {
@@ -104,7 +108,7 @@ export default function QuizScreen({ navigation }) {
     };
 
     // Handle option select
-    const handleOptionPress = (option) => {
+    const handleOptionPress = (option: string) => {
         setSelectedOption(option);
         setShowAnswer(true);
 
@@ -129,7 +133,7 @@ export default function QuizScreen({ navigation }) {
     const handleNext = () => {
         if (currentQuestion + 1 < questions.length) {
             setCurrentQuestion(currentQuestion + 1);
-            setSelectedOption(null);
+            setSelectedOption("");
             setShowAnswer(false);
             setCurrentTime(0);
             setShowConfetti(false);
@@ -187,7 +191,7 @@ export default function QuizScreen({ navigation }) {
                             key={currentQuestion}
                             resetKey={currentQuestion}
                             isRunning={!showAnswer}
-                            onTimeUpdate={(t) => setCurrentTime(t)}
+                            onTimeUpdate={(t: any) => setCurrentTime(t)}
                         />
 
                     </View>
@@ -206,7 +210,7 @@ export default function QuizScreen({ navigation }) {
                     </Text>
                 </View>
 
-                {question.options.map((option, index) => {
+                {question.options.map((option: string, index: number) => {
                     const isSelected = selectedOption === option;
                     const isCorrect = option === question.correctAnswer;
                     let bgColor = DEFAULT_BG;
@@ -263,7 +267,7 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: 20,
-        backgroundColor: '#f0f0f0',
+        backgroundColor: '#f9f9f9',
     },
     topContainer: {
         flexDirection: 'row',
