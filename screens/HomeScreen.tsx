@@ -1,0 +1,82 @@
+import React, { useEffect, useRef } from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, BackHandler, ToastAndroid } from 'react-native';
+
+export default function HomeScreen({ navigation }) {
+    const backPressCount = useRef(0);
+
+    useEffect(() => {
+        const backAction = () => {
+            if (backPressCount.current === 0) {
+                backPressCount.current += 1;
+
+                ToastAndroid.show("Press back again to exit", ToastAndroid.SHORT);
+
+                setTimeout(() => {
+                    backPressCount.current = 0;
+                }, 2000);
+
+                return true;
+            } else {
+                BackHandler.exitApp();
+                return true;
+            }
+        };
+
+        const backHandler = BackHandler.addEventListener("hardwareBackPress", backAction);
+
+        return () => backHandler.remove();
+    }, []);
+
+    return (
+        <View style={styles.container}>
+            
+            <Text style={styles.welcomeText}>👋 Welcome!</Text>
+
+            <Text style={styles.subText}>
+                Ready to test your knowledge?
+            </Text>
+
+            <TouchableOpacity
+                style={styles.button}
+                onPress={() => navigation.navigate('Quiz')}
+            >
+                <Text style={styles.buttonText}>Start Quiz</Text>
+            </TouchableOpacity>
+
+        </View>
+    );
+}
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center',
+        padding: 20,
+        backgroundColor: '#f3f3f3',
+    },
+    welcomeText: {
+        fontSize: 32,
+        fontWeight: 'bold',
+        marginBottom: 10,
+        color: '#222',
+    },
+    subText: {
+        fontSize: 18,
+        color: '#555',
+        marginBottom: 40,
+        textAlign: 'center',
+    },
+    button: {
+        backgroundColor: '#007AFF',
+        paddingVertical: 15,
+        paddingHorizontal: 60,
+        borderRadius: 12,
+        elevation: 3,
+    },
+    buttonText: {
+        color: '#fff',
+        fontSize: 20,
+        fontWeight: 'bold',
+    },
+});
