@@ -11,6 +11,8 @@ import { questions as originalQuestions } from '../data/questions';
 import QuestionProgress from '../components/QuestionProgress';
 import { RootStackParamList } from '../types/navigation';
 import QuestionTimer from '../components/QuestionTimer';
+import OptionButton from '../components/OptionButton';
+import SoundToggle from '../components/SoundToggle';
 import { shuffleArray } from "../utils/shuffle";
 import { Colors } from '../constants/colors';
 
@@ -163,13 +165,7 @@ export default function QuizScreen({ navigation }: Props) {
                     </TouchableOpacity>
 
                     <View style={styles.topRight}>
-                        <TouchableOpacity onPress={toggleSound}>
-                            {isSoundOn ? (
-                                <Ionicons name="volume-high-outline" size={28} color={Colors.primary} />
-                            ) : (
-                                <Ionicons name="volume-mute-outline" size={28} color={Colors.primary} />
-                            )}
-                        </TouchableOpacity>
+                        <SoundToggle isSoundOn={isSoundOn} toggleSound={toggleSound} />
                     </View>
                 </View>
 
@@ -211,36 +207,17 @@ export default function QuizScreen({ navigation }: Props) {
                     </Text>
                 </View>
 
-                {question.options.map((option: string, index: number) => {
-                    const isSelected = selectedOption === option;
-                    const isCorrect = option === question.correctAnswer;
-                    let bgColor = DEFAULT_BG;
-                    let borderColor = DEFAULT_BORDER;
-                    let textColor = "#333";
-
-                    if (showAnswer) {
-                        if (isCorrect) {
-                            bgColor = CORRECT_BG;
-                            borderColor = CORRECT_BORDER;
-                            textColor = CORRECT_TEXT;
-                        }
-                        else if (isSelected) {
-                            bgColor = WRONG_BG;
-                            borderColor = WRONG_BORDER;
-                            textColor = WRONG_TEXT;
-                        }
-                    }
-
-                    return (
-                        <TouchableOpacity
-                            key={index}
-                            style={[styles.optionButton, { backgroundColor: bgColor }]}
-                            onPress={() => !showAnswer && handleOptionPress(option)}
-                        >
-                            <Text style={styles.optionText}>{option}</Text>
-                        </TouchableOpacity>
-                    );
-                })}
+                {question.options.map((option: string, index: number) => (
+                    <OptionButton
+                        key={index}
+                        option={option}
+                        isCorrect={option === question.correctAnswer}
+                        isSelected={selectedOption === option}
+                        showAnswer={showAnswer}
+                        onPress={() => !showAnswer && handleOptionPress(option)}
+                        stylesObj={styles}
+                    />
+                ))}
 
                 {/* Next Button */}
                 {showAnswer && (
