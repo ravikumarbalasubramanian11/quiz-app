@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Alert, BackHandler, } from 'react-native';
-import QuestionProgress from '../components/QuestionProgress';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import ConfettiCannon from 'react-native-confetti-cannon';
-import QuestionTimer from '../components/QuestionTimer';
 import { Ionicons } from '@expo/vector-icons';
-import { questions } from '../data/questions';
 import { useAudioPlayer } from 'expo-audio';
+
+import { questions as originalQuestions } from '../data/questions';
+import QuestionProgress from '../components/QuestionProgress';
+import QuestionTimer from '../components/QuestionTimer';
+import { shuffleArray } from "../utils/shuffle";
 
 const correctSound = require('../assets/sounds/correct.mp3');
 const wrongSound = require('../assets/sounds/wrong.mp3');
@@ -14,6 +17,7 @@ const wrongSound = require('../assets/sounds/wrong.mp3');
 const CORRECT_BG = "#D5F5E3";
 const CORRECT_BORDER = "#2ECC71";
 const CORRECT_TEXT = "#1D8348";
+const DEFAULT_BORDER = "#D6D6D6";
 const DEFAULT_BG = "#FFFFFF";
 const WRONG_BG = "#FADBD8";
 const WRONG_BORDER = "#E74C3C";
@@ -23,15 +27,42 @@ export default function QuizScreen({ navigation }) {
     const [showConfetti, setShowConfetti] = useState(false);
     const [currentQuestion, setCurrentQuestion] = useState(0);
     const [selectedOption, setSelectedOption] = useState(null);
-    const [score, setScore] = useState(0);
-    const [showAnswer, setShowAnswer] = useState(false);
     const [questionTimes, setQuestionTimes] = useState([]);
+    const [showAnswer, setShowAnswer] = useState(false);
     const [currentTime, setCurrentTime] = useState(0);
+    const [isSoundOn, setIsSoundOn] = useState(true);
+    const [questions, setQuestions] = useState([]);
+    const [score, setScore] = useState(0);
 
     const correctPlayer = useAudioPlayer(correctSound);
     const wrongPlayer = useAudioPlayer(wrongSound);
 
+    useEffect(() => {
+        const shuffled = shuffleArray(originalQuestions);
+        setQuestions(shuffled);
+    }, []);
+
+    // Load saved preference
+    useEffect(() => {
+        const loadSoundPref = async () => {
+            const pref = await AsyncStorage.getItem("soundPreference");
+            if (pref !== null) {
+                setIsSoundOn(pref === "true");
+            }
+        };
+        loadSoundPref();
+    }, []);
+
+    // Toggle sound
+    const toggleSound = async () => {
+        const newPref = !isSoundOn;
+        setIsSoundOn(newPref);
+        await AsyncStorage.setItem("soundPreference", newPref.toString());
+    };
+
     const playSound = (type) => {
+        if (!isSoundOn) return;
+
         if (type === 'correct') {
             correctPlayer.seekTo(0);
             correctPlayer.play();
@@ -64,12 +95,7 @@ export default function QuizScreen({ navigation }) {
                 {
                     text: 'Yes, Exit',
                     onPress: () => {
-                        const attempted = currentQuestion + (showAnswer ? 1 : 0);
-                        navigation.navigate('Result', {
-                            score,
-                            total: attempted || 1,
-                            questionTimes,
-                        });
+                        navigation.navigate('Home');
                     },
                 },
             ],
@@ -118,6 +144,10 @@ export default function QuizScreen({ navigation }) {
 
     const question = questions[currentQuestion];
 
+    if (questions.length === 0) {
+        return <View><Text>Loading...</Text></View>;
+    }
+
     return (
         <SafeAreaView style={{ flex: 1 }}>
             <View style={styles.container}>
@@ -128,12 +158,13 @@ export default function QuizScreen({ navigation }) {
                     </TouchableOpacity>
 
                     <View style={styles.topRight}>
-                        <Ionicons
-                            name="volume-high-outline"
-                            size={28}
-                            color="#007AFF"
-                            style={styles.speakerIcon}
-                        />
+                        <TouchableOpacity onPress={toggleSound}>
+                            {isSoundOn ? (
+                                <Ionicons name="volume-high-outline" size={28} color="#007AFF" />
+                            ) : (
+                                <Ionicons name="volume-mute-outline" size={28} color="#007AFF" />
+                            )}
+                        </TouchableOpacity>
                     </View>
                 </View>
 
@@ -179,6 +210,8 @@ export default function QuizScreen({ navigation }) {
                     const isSelected = selectedOption === option;
                     const isCorrect = option === question.correctAnswer;
                     let bgColor = DEFAULT_BG;
+                    let borderColor = DEFAULT_BORDER;
+                    let textColor = "#333";
 
                     if (showAnswer) {
                         if (isCorrect) {
@@ -224,7 +257,7 @@ export default function QuizScreen({ navigation }) {
 
         </SafeAreaView>
     );
-}
+};
 
 const styles = StyleSheet.create({
     container: {
