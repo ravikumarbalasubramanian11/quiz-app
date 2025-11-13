@@ -7,7 +7,17 @@ interface QuestionProgressProps {
   total: number;
 }
 
+/**
+ * QuestionProgress
+ *
+ * A simple progress bar that fills based on how many questions
+ * the user has completed. It visually shows the user's progress
+ * through the quiz.
+ */
+
 export default function QuestionProgress({ current, total }: QuestionProgressProps) {
+
+  // Convert current progress into a percentage for the bar width
   const progress = (current / total) * 100;
 
   return (

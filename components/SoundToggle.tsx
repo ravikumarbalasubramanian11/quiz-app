@@ -8,6 +8,13 @@ type Props = {
     toggleSound: () => void;
 };
 
+/**
+ * SoundToggle
+ *
+ * A simple icon button that switches between
+ * "sound on" and "sound off" icons.
+ */
+
 export default function SoundToggle({ isSoundOn, toggleSound }: Props) {
     return (
         <TouchableOpacity onPress={toggleSound}>

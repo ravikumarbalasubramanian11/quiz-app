@@ -18,17 +18,21 @@ import { Colors } from '../constants/colors';
 
 const correctSound = require('../assets/sounds/correct.mp3');
 const wrongSound = require('../assets/sounds/wrong.mp3');
-
-const CORRECT_BG = "#D5F5E3";
-const CORRECT_BORDER = "#2ECC71";
-const CORRECT_TEXT = "#1D8348";
-const DEFAULT_BORDER = "#D6D6D6";
-const DEFAULT_BG = "#FFFFFF";
-const WRONG_BG = "#FADBD8";
-const WRONG_BORDER = "#E74C3C";
-const WRONG_TEXT = "#922B21";
+const QUIZ_LIMIT = 10;
 
 type Props = NativeStackScreenProps<RootStackParamList, "Quiz">
+
+/**
+ * QuizScreen
+ *
+ * This screen handles the full quiz experience:
+ * - Randomized questions
+ * - Timer per question
+ * - Sound effects
+ * - Score tracking
+ * - Confetti celebration
+ * - Storing high score (AsyncStorage)
+ */
 
 export default function QuizScreen({ navigation }: Props) {
     const [showConfetti, setShowConfetti] = useState(false);
@@ -45,7 +49,7 @@ export default function QuizScreen({ navigation }: Props) {
     const wrongPlayer = useAudioPlayer(wrongSound);
 
     useEffect(() => {
-        const shuffled = shuffleArray(originalQuestions);
+        const shuffled = shuffleArray(originalQuestions, QUIZ_LIMIT);
         setQuestions(shuffled);
     }, []);
 

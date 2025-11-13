@@ -8,6 +8,15 @@ interface QuestionTimerProps {
   isRunning: boolean;
 }
 
+/**
+ * QuestionTimer
+ *
+ * A simple timer that counts up in seconds.
+ * - It resets every time the question changes (via resetKey).
+ * - It pauses/resumes based on isRunning.
+ * - It reports the current time back to the parent screen.
+ */
+
 export default function QuestionTimer({ onTimeUpdate, resetKey, isRunning }: QuestionTimerProps) {
   const [seconds, setSeconds] = useState<number>(0);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);

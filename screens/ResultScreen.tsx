@@ -9,6 +9,18 @@ import { Colors } from '../constants/colors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Result'>;
 
+/**
+ * ResultScreen
+ *
+ * This screen shows the user's final quiz results. It includes:
+ * - Score and total questions
+ * - High score loading and saving (AsyncStorage)
+ * - Detecting new high scores or ties
+ * - Average time and total time taken
+ * - Confetti celebration for new records or ties
+ * - Android back button redirecting to Home
+ */
+
 export default function ResultScreen({ route, navigation }: Props) {
     const { score, total, questionTimes = [] } = route.params;
 

@@ -7,6 +7,14 @@ import { Colors } from '../constants/colors';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
+/**
+ * HomeScreen
+ *
+ * Shows a simple welcome screen with:
+ * - A double-back-press exit handler (Android)
+ * - A button to start the quiz
+ */
+
 export default function HomeScreen({ navigation }: Props) {
     const backPressCount = useRef(0);
 

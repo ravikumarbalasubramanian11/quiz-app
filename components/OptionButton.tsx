@@ -10,6 +10,18 @@ type Props = {
     stylesObj: any;
 };
 
+/**
+ * OptionButton
+ *
+ * This component displays a single answer choice in the quiz.
+ * Once the answer is revealed:
+ *  - Correct option turns green
+ *  - The wrong selected option turns red
+ *  - Everything else stays neutral
+ *
+ * Before reveal, all options look the same.
+ */
+
 export default function OptionButton({
     option,
     isCorrect,
