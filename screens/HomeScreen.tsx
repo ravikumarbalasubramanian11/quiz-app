@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, BackHandler, ToastAndroid } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, BackHandler, ToastAndroid, Image } from 'react-native';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { RootStackParamList } from '../types/navigation';
@@ -10,7 +10,8 @@ type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 /**
  * HomeScreen
  *
- * Shows a simple welcome screen with:
+ * Shows a welcome screen with:
+ * - App logo
  * - A double-back-press exit handler (Android)
  * - A button to start the quiz
  */
@@ -42,8 +43,15 @@ export default function HomeScreen({ navigation }: Props) {
     }, []);
 
     return (
-        <SafeAreaView style={{ flex: 1 }}>
+        <SafeAreaView style={styles.safeArea}>
             <View style={styles.container}>
+
+                {/* 🔥 App Logo */}
+                <Image
+                    source={require('../assets/quiz_icon.png')}
+                    style={styles.logo}
+                    resizeMode="contain"
+                />
 
                 <Text style={styles.welcomeText}>👋 Welcome!</Text>
 
@@ -64,13 +72,24 @@ export default function HomeScreen({ navigation }: Props) {
 }
 
 const styles = StyleSheet.create({
+    safeArea: {
+        flex: 1,
+        backgroundColor: '#f5f5f5ff'
+    },
     container: {
         flex: 1,
         justifyContent: 'center',
         alignItems: 'center',
         padding: 20,
-        backgroundColor: '#f9f9f9',
+        backgroundColor: '#f8f8f8ff',
     },
+
+    logo: {
+        width: 180,
+        height: 180,
+        marginBottom: 20,
+    },
+
     welcomeText: {
         fontSize: 32,
         fontWeight: 'bold',

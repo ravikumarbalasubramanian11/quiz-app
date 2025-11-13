@@ -16,6 +16,7 @@ Features include:
 
 ## System Requirements
 - Node.js - v24.11.0
+- Expo - v54.0.16
 - Expo CLI
 - Git (optional)
 - Expo Go app (for testing)
@@ -46,6 +47,18 @@ npx expo start
 # 2. Scan the QR code from your terminal or browser
 
 ------------------------------------------------------------
+
+## Folder Structure
+
+project/
+  ├── components/
+  ├── constants/
+  ├── data/
+  ├── screens/
+  ├── types/
+  ├── utils/
+  ├── App.tsx
+
 
 ## Main Packages Used
 react
